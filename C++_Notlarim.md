@@ -3710,190 +3710,154 @@ for(int i=0; i<100; ++i)
 - Bu, performans açısından faydalıdır çünkü stringe veri eklendikçe kapasiteyi artırmak için yeniden bellek tahsisi yapmak gerekebilir.
 
 **Örnek:**
-
+```cpp
 string str;
-
 str.reserve(100000); //kapasiteyi pesin olarak ayarla dedik.
-
 auto cap = str.capacity();
-
 for(i=0; i<100000; ++i)
-
 {
-
-str+= 'A';
-
-auto newCap = str.capacity();
-
-if(newCap > cap) //Bu if'e girmeyeceğiz. Onceden reserve ettik cunku. 100000 olarak.
-
-{
-
-cout<<"New Capacity is " <<newCap <<"\n";
-
-cap = newCap;
-
+	str+= 'A';
+	auto newCap = str.capacity();
+	if(newCap > cap) //Bu if'e girmeyeceğiz. Onceden reserve ettik cunku. 100000 olarak.
+	{
+		cout<<"New Capacity is " <<newCap <<"\n";
+		cap = newCap;
+	}
 }
-
-}
+```
 
 **Örnek**:
-
+```cpp
 std::string s = "Merhaba";
-
 std::cout << "Başlangıç kapasitesi: " << s.capacity() << std::endl;
 
 // Bellekte kapasite artırılır
-
 s.reserve(50);
-
 std::cout << "Kapasite arttıktan sonra: " << s.capacity() << std::endl;
 
 // Uzunluk hala aynı
-
 std::cout << "Uzunluk: " << s.length() << std::endl;
+```
 
 **Element Access Fonksiyonları**
 
 operator[]	: Yazının bir karakterine ulaşmanın yolu.
-
-at		: Get character in string
-
+at			: Get character in string
 back		: Access last character of string
-
 front		: Access string first character
-
 data		: Access data
 
 **Örnek:**
-
+```cpp
 string str = "samet akcalar";
-
 char f = str.front();
-
 cout << "Front : " << f; //s
 
 char b = str.back();
-
 cout << "back : " << b; //r
 
 for(size_t i = 0; i<str.size(); ++i)
-
-cout << str[i] <<" "; // s a m e t  a k c a l a r
+	cout << str[i] <<" "; // s a m e t  a k c a l a r
+```
 
 **Örnek:**
-
+```cpp
 const string str2 = "samet akcalar";
-
 str2[2] = 'X' ; //syntax hatasi. Cunku Const!
+```
 
 **Örnek:**
-
+```cpp
 str.at(3) = 'X' ; //karakteri degistiriyor.
-
 for(size_t i = 0; i<str.size(); ++i)
-
-cout << str.at(i) <<" "; // s a m X t  a k c a l a r
+	cout << str.at(i) <<" "; // s a m X t  a k c a l a r
+```
 
 **Örnek:**
-
+```cpp
 string str = "Hello";
-
 char* rawData = str.data(); //Modern C++ da bu tercih edilir.
 
 rawData[0] = 'Y'; // String değiştirilebilir.
-
 cout << str; // "Yello"
+```
 
 **Örnek: empty**
-
+```cpp
 string str;
 
 if (str.empty())
-
-cout << "String boş\n";
+	cout << "String boş\n";
+```
 
 **Örnek: clear**
-
+```cpp
 string str = "Hello";
-
 str.clear();
-
 cout << "String boş mu? " << str.empty(); // true
+```
 
 - begin() ve end(), bir stringin(container) içinde konum gösteriyor.
 
 **Örnek:**
-
+```cpp
 string str{"0123456789ABCDEF}; //uniform initializer
 
 for(auto iter = str.begin(); iter!=str.end() ; ++iter)
-
-cout << *iter << " "; // 0 1 2 3 4 5 6 7 8 9 A B C D E F
-
+	cout << *iter << " "; // 0 1 2 3 4 5 6 7 8 9 A B C D E F
+```
 - substr, bir stringin belli bir yerden alıp kullanma isidir. Yazının tamamını almak için str.substr(0) yapılır ama bunu yapmaya gerek yok. Copy constructor kullanılır bu tarz işlemler için.
 
 **Örnek**:
-
+```cpp
 string str{ "Samet Akcalar Radikal Yazilim" };
-
 string newString = str.substr(6) ;
-
 cout<< newString; //Akcalar Radikal Yazilim
-
 string newString2 = str.substr(0, 3);
-
 cout<< newString2; //Sam
+```
+
 - c_str : get C string equivalent. c_str ile normal bir string farklı anlamlarda;
-
+```cpp
 const char* cs = "samet akcalar"; // C String. Bunun sonunda null karakter var.
-
 string str = "samet akcalar"; // Normal string. Bunun sonunda null karakter yok.
-
 const char* cs2 = str; //SYNTAX HATASI. BOYLE BIR DONUSUM YOK.
+```
 
 - Bu dönüşümü yapmanın bir yolu var;
-
+```cpp
 string str{ "samet akcalar" };
-
 char s[100];
-
 strcpy( s, str.c_str() );
-
 puts(s); //samet akcalar
+```
 
 - Reserve fonksiyonu kapasiteyi değiştiriyordu, **resize** ise containerde kullanılan öğelerin sizeını değiştiriyor.
 
 **Örnek**:
-
+```cpp
 string str = "Hello";
-
 cout << "Before resize: " << str << " (size: " << str.size() << ")\n"; //Hello 5
 
 // Uzunluğu 10'a genişlet
-
 str.resize(10);
 
 cout << "After resize: " << str << " (size: " << str.size() << ")\n"; //Hello     10
-
+```
 **Örnek**:
-
+```cpp
 string str{ "samet" };
-
 cout << str.size() << "\n" ; // 5
 
 //str.resize(50);
-
 //cout << str.size() << "\n" ; // 50 Yazıyı null charakterler ile buyuttu. samet+(45 tane space)
 
 //str.resize(50, '*');
-
 //cout << str; //samet (45 tane *)
 
 str.resize(3):
-
 cout << str; //sam --> son 2 karakter gitti.
-
+```
 | Özellik | Size | Capacity |
 | --- | --- | --- |
 | Anlam | Stringin şuanki uzunluğu | Bellekte string için ayrılan kapasite |
@@ -3917,41 +3881,32 @@ cout << str; //sam --> son 2 karakter gitti.
 \>=	Büyük veya eşit mi?	"xyz" >= "abc" → true
 
 **Örnek:**
-
+```cpp
 string str1 = "samet";
-
 string str2 = "akcalar";
-
 str1.compare(str2); //strcmp gibi.
+```
 
 **Örnek:**
-
+```cpp
 string str1 = "apple pie";
-
 string str2 = "apple";
-
 int result = str1.compare(0, 5, str2); // İlk 5 karakteri karşılaştır
+```
 
 **Örnek:**
-
+```cpp
 string str1 = "akcalar";
-
 string str2 = "samet akcalar";
-
 auto res = str2.compare(6, 3, str1, 0, 3); //akc ile akc karsilastiriliyor.
-
 //str2'de 6.karakterden ba slayarak 3 karakter alınır.
-
 //str1'in de 0.karakterinden baslayarak 3 karakter alınır.
 
 if(res == 0)
-
-cout << "esit" ;
-
+	cout << "esit" ;
 else
-
-cout << "esit degil";
-
+	cout << "esit degil";
+```
 **Stringlerde Arama Fonksiyonları**
 
 | find | İlk eşleşmeyi bulur (soldan sağa) |
@@ -3965,85 +3920,63 @@ cout << "esit degil";
 - Eğer aranan karakter veya substring bulunamazsa, tüm bu fonksiyonlar std::string::npos döner.
 
 **Örnek:**
-
+```cpp
 string str="cpp is the best programming language in the world. \n";
-
 str.find('t') ;
-
 if(res == string::npos)
-
-cout << "aranan karakter yok";
-
+	cout << "aranan karakter yok";
 else
-
-cout <<"aranan karakter var ve index : " << res;  //7
+	cout <<"aranan karakter var ve index : " << res;  //7
+```
 
 **Örnek:** Kaç tane i var ?
-
+```cpp
 string str = "cpp is the best programming language in the world. \n";
-
 char target = 'i';
-
 size_t pos = 0;
-
 int count = 0;
-
 // find fonksiyonu ile tüm i leri bul.
-
 while ( (pos = str.find(target, pos) ) != string::npos)
-
 {
-
-count++;
-
-pos++; // Bir sonraki karakterden itibaren ara. Buldugumuz yerden bir daha aratacaz.
-
+	count++;
+	pos++; // Bir sonraki karakterden itibaren ara. Buldugumuz yerden bir daha aratacaz.
 }
 
 cout << "String içerisindeki '" << target << "' harflerinin sayısı: " << count << endl;
+```
 
 **Örnek:** Stringin yerini bulup * ile degistirmek
-
+```cpp
 string str = "bugun hava cok guzel";
-
 size_t found = str.find_first_of("aeiou") ; //bu karakterler var mı ?
-
 while(found != string::npos)
-
 {
-
-str[found] = '*';
-
-found = str.find_first_of("aeiou", found + 1);
-
+	str[found] = '*';
+	found = str.find_first_of("aeiou", found + 1);
 }
 
 cout << str << "\n"; // b*g*n h*v* c*k g*z*l ;
+```
 
 **Örnek:**
-
+```cpp
 string str = "kar";
-
 cout << str << "\n"; //kar
-
 str += "han"; //karhan
-
 cout << str << "\n";
 
 str.push_back('X'); //karhanX
-
 cout << str << "\n";
 
 str.append(5, 'L');
-
 cout << str << "\n"; //karhanXLLLLL
 
 string name("akarsu");
-
 str.append(name, 2, 3); karhanXLLLLLars
+```
 
 **Örnek:**
-
+```cpp
 string str2 = "0123456789";
 
 //str2.insert(3, "irem"); //012irem3456789
@@ -4059,11 +3992,12 @@ string str2 = "0123456789";
 //str2.insert(3, 'X') ; SYNTAX HATASI!. iteratorlerde begin end kullanılır. X bir char deger!
 
 str2.assign("abcd", 2); //ab
+```
 
 **Silme İşlemleri**
 
 **Örnek:**
-
+```cpp
 string str = "0123456789";
 
 //str.erase(5); //01234
@@ -4075,7 +4009,7 @@ string str = "0123456789";
 // str.erase() ; //stringi tamamen siler ama oyle bir nesne halen durmaya da devam eder.
 
 // str.erase(str.begin() ; //ilk karakter silinir sadece. 123456789
-
+```
 [↑ İçindekiler](#icindekiler)
 
 ---
