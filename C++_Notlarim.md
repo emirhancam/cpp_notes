@@ -4024,37 +4024,25 @@ string str = "0123456789";
 - **Replace**, bir stringin belirli bir kısmını başka bir string veya karakterlerle değiştirmek için kullanılır.
 
 **Örnek: Girilen string içindeki bir yeri c++ ile değiştirmek.**
-
+```cpp
 string str;
-
 cout<<"bir yaazi giriniz : " ;
-
 getline(cin, str);
-
 cout<<str;
 
 string skey;
-
 cout <<"\n bir sozcuk giriniz:";
-
 cin >> skey;
 
 auto idx = str.find(skey);
-
 if(idx != string::npos)
-
 {
-
-str.replace(idx, skey.size(), "c++");
-
-cout << "Degistirme islemi yapildi: " << str << "\n";
-
+	str.replace(idx, skey.size(), "c++");
+	cout << "Degistirme islemi yapildi: " << str << "\n";
 }
-
 else
-
-cout << "aranan bulunamadi \n”;
-
+	cout << "aranan bulunamadi \n”;
+```
 ![](images/img_012.png)
 
 ![](images/img_013.png)
@@ -4062,40 +4050,33 @@ cout << "aranan bulunamadi \n”;
 - **shrink_to_fit**, kapasite değerini düşürmek için kullanılır. Tersi reserve metodudur.
 
 **Örnek:**
-
+```cpp
 strint str;
-
 str.reserve(100000);
-
 cout << "capacity:"<< str.capacity();  //100015
 
 str.shrink_to_fit();
-
 cout << "capacity after: "<< str.capacity(); //15
+```
 
 - **at()** ile ilgili bir not;
-
+```cpp
 string str = "samet"; //5 diye bir yer yok.
-
 str.at(5); //program patladı. Hata isleme konusunda exception konusunu gorecegiz. Runtime hatasi.
-
 str[5]; //burada exception fırlatılmıyor. Yukaridakinde ise hata alıyoruz runtime da!.
+```
 
 - **to_string(x),** girilen girdiyi stringe çevirmek.  **stoi()** de atoi gibi.
-
+```cpp
 string str;
-
 cout << "bir yazi giriniz : ";
-
 cin >> str; //256
-
 int ival = stoi(str);
-
 cout << ival; //256
-
 int x = 200;
 
 string str2 = to_string(x);
+```
 
 <a id="d16-s2"></a>
 ## Algorithm Başlık Dosyası
@@ -4106,38 +4087,30 @@ string str2 = to_string(x);
 - STL konusunda daha detaylı göreceğiz.
 
 **Örnek:**
-
+```cpp
 string str;
-
 cout << "bir yazi giriniz:" ;
-
 getline(cin, str); //samet akcalar
-
 reverse( str.begin(), str.end() );
-
 cout << str ; //ralacka temas
+```
 
 **Örnek:**
-
+```cpp
 `vector<int>` ivec{ 2,4,6,8,10 };
-
 reverse(ivec.begin(), ivec.begin() );
-
 for(auto i: ivec)
-
-cout << i << " "; //10 8 6 4 2
+	cout << i << " "; //10 8 6 4 2
+```
 
 **Örnek:**
-
+```cpp
 string str;
-
 cout << "bir yazi giriniz:" ;
-
 getline(cin, str); //samet
-
 sort(str.begin(), str.end());
-
 cout << str; //aemst
+```
 
 <a id="d16-s3"></a>
 ## initializer_list
@@ -4148,165 +4121,103 @@ cout << str; //aemst
 - Derleyici arka planda kopyalama semantiğine kapanmış const bir dizi oluşturuyor.
 
 **Örnek:**
-
+```cpp
 `initializer_list<int>` x = { 2,4,6,8,10 }; //bu listeye artık oge ekleme sansimiz yok!
-
 cout << x.size(); // 5
-
 for(auto iter = x.begin(); iter != x.end(); ++iter )
-
-cout <<*iter << " " ; //2 4 6 8 10 iter adres belirtiyor *ile kullaninca o nesneyi verecek.
+	cout <<*iter << " " ; //2 4 6 8 10 iter adres belirtiyor *ile kullaninca o nesneyi verecek.
+```
 
 **Örnek:**
-
+```cpp
 void `func(initializer_list<int>` x)
-
 {
-
-cout << "func fonksiyonuna gelen listede oge sayisi :" << x.size() << "\n";
-
-for(auto val:x)
-
-cout << val << " ";
-
+	cout << "func fonksiyonuna gelen listede oge sayisi :" << x.size() << "\n";
+	for(auto val:x)
+		cout << val << " ";
 }
 
 int main()
-
 {
-
-`initializer_list<int>` x = { 2,4,6,8,10 };
-
-func(x); //oge sayisi 5,  degerler 2 4 6 8 10
-
-func( {1,3,5,7,9,11} ); //boyle de kullanilabilir.
-
+	`initializer_list<int>` x = { 2,4,6,8,10 };
+	func(x); //oge sayisi 5,  degerler 2 4 6 8 10
+	func( {1,3,5,7,9,11} ); //boyle de kullanilabilir.
 }
+```
 
 - Daha çok parametreleri constructorlarda kullanılıyor.
-
 `vector<int>` ivec{2,4,6,8,10}; //initializer list parametreleri constructor cagiriliyor.
-
 - Değişken sayıda bir fonksiyona arguman gerçemizi, bir constructora değişken sayıda arguman geçmemizi sağlıyor.
 
 **Örnek:**
-
+```cpp
 class Student {
-
-string m_name;
-
-string m_sname;
-
-`vector<int>` m_vec; //notları tutan vector
-
+	string m_name;
+	string m_sname;
+	`vector<int>` m_vec; //notları tutan vector
 public:
-
-Student() = default;
-
-Student(string name, string sname, `initializer_list<int>` grade_list) : m_name{name}, m_sname{sname}, m_vec{grade_list}
-
-{}
-
-void display() const
-
-{
-
-if(m_name.empty())
-
-cout << "ogrencinin ismi henuz belli degil \n";
-
-else
-
-cout << "ogrencinin adi : "<<m_name << "\n";
-
-if(m_sname.empty())
-
-cout << "ogrencinin soyadi henuz belli degil \n";
-
-else
-
-cout << "ogrencinin soyadi : "<<m_sname << "\n" ;
-
-if(m_vec.empty())
-
-cout << "ogrenci henuz herhangi bir sinava girmedi \n";
-
-else
-
-{
-
-cout << "Notlar: \n";
-
-for(auto g:m_vec)
-
-cout << g <<" ";
-
-}
-
-}
-
+	Student() = default;
+	Student(string name, string sname, `initializer_list<int>` grade_list) : m_name{name}, m_sname{sname}, m_vec{grade_list}{}
+	void display() const
+	{
+		if(m_name.empty())
+			cout << "ogrencinin ismi henuz belli degil \n";
+		else
+			cout << "ogrencinin adi : "<<m_name << "\n";
+		if(m_sname.empty())
+			cout << "ogrencinin soyadi henuz belli degil \n";
+		else
+			cout << "ogrencinin soyadi : "<<m_sname << "\n" ;
+		if(m_vec.empty())
+			cout << "ogrenci henuz herhangi bir sinava girmedi \n";
+		else
+		{
+			cout << "Notlar: \n";
+			for(auto g:m_vec)
+			cout << g <<" ";
+		}
+	}
 };
 
 int main()
-
 {
+	Student s1{"samet", "akcalar", {98,48,100} };
+	s1.display();
 
-Student s1{"samet", "akcalar", {98,48,100} };
+	Student s2{"kubra", "yildiz", {5,27,0} };
+	`vector<Student>` allStudents{ s1, s2}; //vectorun initializer list constructoru cagirilyior.
 
-s1.display();
-
-Student s2{"kubra", "yildiz", {5,27,0} };
-
-`vector<Student>` allStudents{ s1, s2}; //vectorun initializer list constructoru cagirilyior.
-
-string str{'T', 'B', 'B', 'M'} ; //stringin parametreleri ctor'unda char initializer_listimis.
+	string str{'T', 'B', 'B', 'M'} ; //stringin parametreleri ctor'unda char initializer_listimis.
 
 }
+```
 
 **Örnek**:
-
+```cpp
 class A{
-
 public:
+	A(int x)
+	{
+		cout << "A(int x) x=” << x <<"\n" ;
+	}
 
-A(int x)
-
-{
-
-cout << "A(int x) x=” << x <<"\n" ;
-
-}
-
-`A(initializer_list<int>` x)
-
-{
-
-cout << `"initializer_list<int>` ctor" << "\n";
-
-cout << "size:" << x.size() << "\n";
-
-for(auto val : x)
-
-cout << val << " ";
-
-}
-
+	`A(initializer_list<int>` x)
+	{
+		cout << `"initializer_list<int>` ctor" << "\n";
+		cout << "size:" << x.size() << "\n";
+		for(auto val : x)
+			cout << val << " ";
+	}
 };
 
 int main()
-
 {
-
-A a(12); //tek parametreleri ctor.
-
-A b{ 25 }; //initializer_list ctor. Eger bu olmasaydi tek parametreli de cagrilirdi ama..
-
-A c{ 25,35} ; //initializer_list ctor
-
-A ma = 25; //explicit olmadıgından bu atama yapilir. Tek parametreli ctor.
-
+	A a(12); //tek parametreleri ctor.
+	A b{ 25 }; //initializer_list ctor. Eger bu olmasaydi tek parametreli de cagrilirdi ama..
+	A c{ 25,35} ; //initializer_list ctor
+	A ma = 25; //explicit olmadıgından bu atama yapilir. Tek parametreli ctor.
 }
-
+```
 ![](images/img_014.png)
 
 <a id="d16-s4"></a>
@@ -4317,102 +4228,74 @@ A ma = 25; //explicit olmadıgından bu atama yapilir. Tek parametreli ctor.
 - Amacı, tür bağımsız kod yazmayı sağlamak, kod okunabilirliğini artırmak ve karmaşlık tür ifadelerini soyutlaştırmak.
 
 **Örnek:**
-
+```cpp
 class String{
-
 public:
-
-typedef size_t size_type;
-
+	typedef size_t size_type;
 };
 
 int main()
-
 {
-
-string::size_type x;
-
+	string::size_type x;
 }
+```
 
 **Örnek:**
-
+```cpp
 typedef int BOOL; //herkese acik, file scope
 
 typedef uint8_t Byte; //herkese acik , file scope
 
 class Myclass{
-
 public:
-
-typedef int Word; //class scope. Nested Type (Type Member) denir bunlara. Sınıf ismiyle niteleyecegiz..
-
-using Myword = int; //yukaridakiyle asagidaki ile hic bir farki yok. C++ yazilimcileri using kullanir genelde.
-
+	typedef int Word; //class scope. Nested Type (Type Member) denir bunlara. Sınıf ismiyle niteleyecegiz..
+	using Myword = int; //yukaridakiyle asagidaki ile hic bir farki yok. C++ yazilimcileri using kullanir genelde.
 };
 
 int main()
-
 {
+	BOOL mystate;
 
-BOOL mystate;
+	//Word x; //Hata! Class Scope'a tabi. Sınıf disi kullanilmaz.!
 
-//Word x; //Hata! Class Scope'a tabi. Sınıf disi kullanilmaz.!
-
-Myclass::Word x; //Bu dogru kullanim..
-
+	Myclass::Word x; //Bu dogru kullanim..
 }
-
+```
 - string::npos 🡪 public static member constanttır. Bir member type değildir!
 - using bildirimi illa sınıf içi yapılacak bir kural yok. Sınıf dışı da yapılabilir.
 
 **Örnek**:
-
+```cpp
 **using** StringVector = std::vector<std::string>; // `std::vector<std::string>` için bir takma isim.
 
 int main() {
-
 **StringVector** names = {"Ahmet", "Mehmet", "Ayşe"};
-
-for (const auto& name : names) {
-
-std::cout << name << std::endl;
-
+	for (const auto& name : names) {
+		std::cout << name << std::endl;
+	}
+	return 0;
 }
-
-return 0;
-
-}
-
+```
 **Örnek**: Tür alliasını sınıf içinde de kullanabiliriz;
-
+```cpp
 class MyClass {
-
 **public**:
+	using StringVector = `std::vector<std::string>;` // Tür alias'ı
+	void addName(const std::string& name) {
+		names.push_back(name);
+	}
 
-using StringVector = `std::vector<std::string>;` // Tür alias'ı
+	void printNames() const {
+		for (const auto& name : names) {
+			std::cout << name << std::endl;
+		}
 
-void addName(const std::string& name) {
-
-names.push_back(name);
-
-}
-
-void printNames() const {
-
-for (const auto& name : names) {
-
-std::cout << name << std::endl;
-
-}
-
-}
+	}
 
 **private**:
-
-StringVector names; // Tür alias'ı burada kullanıldı
-
+	StringVector names; // Tür alias'ı burada kullanıldı
 };
-
+```
 <a id="d16-s5"></a>
 ## Namespace (İsim Alanı)
 
@@ -4428,64 +4311,45 @@ Bu durumda bir isim çakışması olur.
 - Global alanda farklı header dosyalarından gelen headerlerlardaki isimlerin çakışmasını engellemek için namespace kullanılır.
 
 **Örnek:**
-
+```cpp
 namespace Samet {
-
-//diger isimlerle cakismasini engelleyecek ayri bir bolge olusturulmus.
-
-int x = 10;
-
-double y = 20.5;
-
+	//diger isimlerle cakismasini engelleyecek ayri bir bolge olusturulmus.
+	int x = 10;
+	double y = 20.5;
 }
 
 namespace Custom{
-
-int x = 200; //samet icindeki x ile hic bir alakasi yok.
-
-int y = 300;
-
+	int x = 200; //samet icindeki x ile hic bir alakasi yok.
+	int y = 300;
 }
 
 using namespace Samet; //artık Samet::x yazmaya gerek yok. Direkt x yazabiliriz.
-
 //using namespace Custom; //ambigious call x ve y icin. Kullanmaya kalkısırken Customdaki mi Sametteki mi ?
 
 int main()
-
 {
-
-//x = 20; //SYNTAX HATASI. Bu tanimi gormuyor.
-
-//Samet::x = 20; // DOGRU. bu x ismi, samet namespace inde araniyor.
-
-std::cout << "samet: " << Samet::x << "\n" ; //10
-
-std::cout << "custom: " << Custom::x << "\n" ; //200
-
+	//x = 20; //SYNTAX HATASI. Bu tanimi gormuyor.
+	//Samet::x = 20; // DOGRU. bu x ismi, samet namespace inde araniyor.
+	std::cout << "samet: " << Samet::x << "\n" ; //10
+	std::cout << "custom: " << Custom::x << "\n" ; //200
 }
+```
 
 **Örnek:**
-
+```cpp
 namespace Samet{
-
-int cout = 10;
-
+	int cout = 10;
 }
 
 using namespace std; //buradan da cout gelecek.
-
 using namespace Samet; //burada da cout var.
 
 int main()
-
 {
-
-//cout = 20; //ambigious call!!
-
-Samet::cout = 20; //sıkıntı yok.
-
+	//cout = 20; //ambigious call!!
+	Samet::cout = 20; //sıkıntı yok.
 }
+```
 
 - Kısaca her :: operatoru gördüğümüzde sınıf dememek gerekiyor. Namespace de olabilir.
 - iç içe namespaceler de olabiliyor.
@@ -4501,51 +4365,35 @@ Samet::cout = 20; //sıkıntı yok.
 ## Namespace – Devam & ADL Akronimi
 
 **Örnek :**
-
+```cpp
 namespace Samet{
-
-int x = 20;
-
-int y = 30;
-
-void foo();
-
+	int x = 20;
+	int y = 30;
+	void foo();
 }
 
 int main()
-
 {
-
-Samet::x = 30;
-
+	Samet::x = 30;
 }
+```
 
 **Örnek:**
-
+```cpp
 namespace Samet{
-
-int x = 20;
-
-int y = 30;
-
-void foo();
-
+	int x = 20;
+	int y = 30;
+	void foo();
 }
-
 using Samet::y;
-
 using Samet::foo;
 
 int main()
-
 {
-
-y++;
-
-//x++; //syntax hatasi. Bunu kullan dememişiz!
-
+	y++;
+	//x++; //syntax hatasi. Bunu kullan dememişiz!
 }
-
+```
 - ADL(Arguman Depent Lookup) Akronim
   - Bir işlevi veya bir operatörü çağırırken, işlev veya operatörün bulunduğu operatörün namespaceini otomatik olarak belirlemek için kullanılır.
   - Eğer bir fonksiyona gönderilen argüman bir namespace içinde tanımlanan sınıflardansa bu durumdur.
@@ -4553,31 +4401,20 @@ y++;
   - Yani argüman olan ifadenin ait olduğu sınıfın namespace içinde aranır.
 
 **Örnek:**
-
+```cpp
 namespace Samet{
+	class Myclass{ };
 
-class Myclass{
-
-};
-
-void func();
-
-void foo(Myclass x);
-
+	void func();
+	void foo(Myclass x);
 }
-
 int main()
-
 {
-
-Samet::func();
-
-Samet::Myclass m;
-
-foo(m); **//ADL. Argumani olan sınıf nesnesi samet namespace inde yer alıyor.**
-
+	Samet::func();
+	Samet::Myclass m;
+	foo(m); **//ADL. Argumani olan sınıf nesnesi samet namespace inde yer alıyor.**
 }
-
+```
 <a id="d17-s2"></a>
 ## INHERITANCE (Kalıtım)
 
@@ -4589,7 +4426,7 @@ foo(m); **//ADL. Argumani olan sınıf nesnesi samet namespace inde yer alıyor.
 - A diye bir sınıf var. Amacımız başka bir sınıf elde etmek; ama elde ettiğimiz yeni sınıf A'nın interfacesini tamamen alacak.
 - B sınıfı, A sınıfından kalıtılırsa A gibi kullanılacak B sınıfı elde ettik.
 - Syntax olarak;
-
+```cpp
 class Base {
 
 ...
@@ -4601,9 +4438,10 @@ class Der: public Base {
 ...
 
 };
+```
 
 - Kalıtımın amacı, sınıflar arasındaki ortak davranışları ve özellikleri bir taban sınıfta toplamak ve bu özellikleri türemiş sınıflar arasında paylaşmaktır.
-
+```cpp
 class Car {
 
 ...
@@ -4623,50 +4461,36 @@ class Bmw :Car {
 ...
 
 };
+```
+
 - “is a relation” : Bir varlığın aynı zamanda başka bir türden varlık olarak görülmesini sağlayan yaklaşım.
 - Her mercedes bir arabadır. Buna is a relation ilişkisi deniyor. Ama her araba mercedes değildir!!
 
 **Örnek:**
-
+```cpp
 class Car{
-
 public:
-
-void start();
-
-void stop();
-
-void run();
-
+	void start();
+	void stop();
+	void run();
 };
 
 class Mercedes : public Car {
-
 public:
-
-void open_sunroof();
-
-void close_sunroof();
-
+	void open_sunroof();
+	void close_sunroof();
 };
 
 int main()
-
 {
-
-Mercedes a200; //kendi interfacei + üretilmis olduğu base sınıfının özeliklerine sahip.
-
-a200.start();
-
-a200.run();
-
-a200.open_sunroof();
-
-a200.close_sunroof();
-
-a200.stop();
-
+	Mercedes a200; //kendi interfacei + üretilmis olduğu base sınıfının özeliklerine sahip.
+	a200.start();
+	a200.run();
+	a200.open_sunroof();
+	a200.close_sunroof();
+	a200.stop();
 }
+```
 
 - Bir hiyerarşı düşünelim;
 
@@ -4677,112 +4501,71 @@ Mammal → Animal'dan türetilmiş, memelilere özgü özellikleri içerir.
 Dog → Mammal'dan türetilmiş, köpeklere özgü özellikleri içerir.
 
 **Örnek:**
-
+```cpp
 // Taban sınıf
-
 class Animal {
-
 public:
-
-void eat() {
-
-cout << "This animal eats food." << endl;
-
-}
-
+	void eat() {
+		cout << "This animal eats food." << endl;
+	}
 };
 
 // Türemiş sınıf (Animal'dan türetiliyor)
-
 class Mammal : public Animal {
-
 public:
-
-void breathe() {
-
-cout << "This mammal breathes air." << endl;
-
-}
-
+	void breathe() {
+		cout << "This mammal breathes air." << endl;
+	}
 };
 
 // Daha alt türemiş sınıf (Mammal'dan türetiliyor)
 
 class Dog : public Mammal {
-
 public:
-
-void bark() {
-
-cout << "The dog barks." << endl;
-
-}
-
+	void bark() {
+		cout << "The dog barks." << endl;
+	}
 };
 
 int main() {
+	Dog dog;
+	// Tüm seviyelerden miras alınan işlevler kullanılabilir
+	dog.eat();     // Animal'dan
+	dog.breathe(); // Mammal'dan
+	dog.bark();    // Dog'dan
 
-Dog dog;
-
-// Tüm seviyelerden miras alınan işlevler kullanılabilir
-
-dog.eat();     // Animal'dan
-
-dog.breathe(); // Mammal'dan
-
-dog.bark();    // Dog'dan
-
-return 0;
-
+	return 0;
 }
-
+```
 - Kalıtımda taban sınıfın private bölümü sadece kendisine açıktır. (public inheritance varsayarsak)
 
 **Örnek:**
-
+```cpp
 class Car{
-
-int mx;
-
+	int mx;
 public:
-
-void start();
-
-void stop();
-
-void run();
-
+	void start();
+	void stop();
+	void run();
 protected :
-
-int ma; //SADECE TURETILMIS SINIFLAR ERISEBILIR.
-
+	int ma; //SADECE TURETILMIS SINIFLAR ERISEBILIR.
 };
 
 class Mercedes : public Car {
-
-int my;
-
+	int my;
 public:
-
-//mx = 20; //syntax hatası. Base sınıfın private memberi
-
-ma = 300; //HATA YOK.
-
-void open_sunroof();
-
-void close_sunroof();
-
+	//mx = 20; //syntax hatası. Base sınıfın private memberi
+	ma = 300; //HATA YOK.
+	void open_sunroof();
+	void close_sunroof();
 };
 
 int main()
-
 {
-
-Mercedes a200;
-
-//a200.ma = 500 ; //HATA!!
-
+	Mercedes a200;
+	//a200.ma = 500 ; //HATA!!
 }
+```
 
 - Protected memberlar, client kodlara kapalı (main kısma) ancak o sınıftan türetilenlere açıktır.
 - Türemiş sınıfın clientlarının (a200), base sınıfın protected bölümüne erişimi yok (a200.ma)
@@ -4792,342 +4575,223 @@ Mercedes a200;
 - **Upcasting**, bir türetilmiş sınıf nesnesini taban sınıf türüne dönüştürmek anlamına gelir. Bu işlem genellikle otomatik olarak yapılır ve güvenlidir. Türetilmiş sınıf, taban sınıfın tüm özelliklerini içerdiği için, türetilmiş sınıfın bir taban sınıf referansına veya pointerına atanması mümkündür.
 
 **Örnek:**
-
+```cpp
 class Base {
-
-...
-
+	...
 };
 
 class Der : public Base {
-
-...
-
+	...
 };
 
 int main()
-
 {
-
-Der myder;
-
-Base* ptr = &myder; //turemis sınıftan taban sinifa bir donusum yapiliyor. (UPCASTING)
-
-//**upcasting, referans ya da pointer yoluyla yapilir!**
-
-Base &r = myder; //burada da upcasting var.
-
-Base mybase = myder; // gecerli ama yanlis kullanim..
-
-Base mybase2;
-
-Der myder2;
-
-//myder2 = mybase2 : // Bu direkt hata! downcasting . Kabul edilebilir bir sey değil. Mercedes'e Car atamak gibi bir sey bu. Her araba bir mercedes mi ???????
-
+	Der myder;
+	Base* ptr = &myder; //turemis sınıftan taban sinifa bir donusum yapiliyor. (UPCASTING)
+	//**upcasting, referans ya da pointer yoluyla yapilir!**
+	Base &r = myder; //burada da upcasting var.
+	Base mybase = myder; // gecerli ama yanlis kullanim..
+	Base mybase2;
+	Der myder2;
+	//myder2 = mybase2 : // Bu direkt hata! downcasting . Kabul edilebilir bir sey değil. Mercedes'e Car atamak gibi bir sey bu. Her araba bir mercedes mi ???????
 }
+```
 
 **Örnek:**
-
+```cpp
 class car{
-
+	...
 };
 
 class Mercedes : public Car{
-
+	...
 };
 
 void f1(Car c);
-
 void f2(Car* cptr);
-
 void f3(Car& r);
 
 int main()
-
 {
-
-Mercedes mymerco;
-
-f1(mymerco); //upcasting ama kötü bir kullanımdır bu. **object slicing** e neden oluyor. ileride görücez.
-
+	Mercedes mymerco;
+	f1(mymerco); //upcasting ama kötü bir kullanımdır bu. **object slicing** e neden oluyor. ileride görücez.
 }
+```
 
 - İsim arama önce türemiş sınıf, orada bulamazsa base sınıf. Herkesin scope’u da kendine ☺
 
 **Örnek:**
-
+```cpp
 class Base{
-
 public:
-
-void foo()
-
-{
-
-std::cout << "base::foo cagrildi \n";
-
-}
-
+	void foo()
+	{
+		std::cout << "base::foo cagrildi \n";
+	}
 };
 
 class Der :public  Base {
-
 public:
-
-void foo()
-
-{
-
-std::cout << "der::foo cagrildi \n";
-
-}
-
+	void foo()
+	{
+		std::cout << "der::foo cagrildi \n";
+	}
 };
 
 int main()
-
 {
-
-Der myder;
-
-Der* ptr = &myder;
-
-ptr->foo(); //der::foo cagrildi. Der de olmasaydi base de bulacakti.
-
+	Der myder;
+	Der* ptr = &myder;
+	ptr->foo(); //der::foo cagrildi. Der de olmasaydi base de bulacakti.
 }
+```
 
 - Yukarıdaki örnekte basedeki double argüman, der’deki int argüman alsın. Mainde de double ile çağrılsaydı yine Der’deki intli olan çağrılırdı. Önce nerede bulduysa!
 - Function overloading yoktur, scope’ları farklı çünkü.
 
 **Örnek:**
-
+```cpp
 class Base{
-
 public:
-
-static void func()
-
-{
-
-std::cout << "static";
-
-}
-
+	static void func()
+	{
+		std::cout << "static";
+	}
 };
 
 class Der :public Base{
-
 public:
-
-void func() //HATA
-
-{
-
-std::cout << "non static";
-
-}
-
+	void func() //HATA
+	{
+		std::cout << "non static";
+	}
 };
 
 int main()
-
 {
-
-Der::func(); //HATA
-
+	Der::func(); //HATA
 }
+```
+
 - Burada derleme hatası var. Static data memberların nesneye ihtiyacı yoktur!! (Eski konularda geçiyor bu not)
 - Bu fonksiyon, sınıfın bir örneğine gerek duymadan çalışabilir.
 - Statik fonksiyonlar doğrudan sınıf adı ile çağrılır ancak derived class üzerinden çağrılmak istendiğinde sorun yaşanır.
 - Sizeof’lara bakalım;
-
+```cpp
 class Base{
-
-int x, y;
-
+	int x, y;
 public:
-
 };
 
 class der : public Base{
-
-int a, b;
-
+	int a, b;
 public:
-
 };
 
 int main()
-
 {
-
-Base mybase;
-
-Der myder;
-
-std::cout << "sizeof(Mybase):: " << sizeof(mybase) << std::endl; //8
-
-std::cout << "sizeof(Myder):: " << sizeof(myder) << std::endl; //16
-
+	Base mybase;
+	Der myder;
+	std::cout << "sizeof(Mybase):: " << sizeof(mybase) << std::endl; //8
+	std::cout << "sizeof(Myder):: " << sizeof(myder) << std::endl; //16
 }
+```
 
 - Her der nesnesi hayata geldiğinde base’de geliyor. Der ölünce base de ölüyor.
 - Önce base sınıf, sonra türetilmiş sınıf üretilecek. Yani önce base’in constructoru, sonra der’in constructoru çağrılacak.
 
 **Örnek:**
-
+```cpp
 class Base{
-
-int x, y;
-
+	int x, y;
 public:
-
-Base()
-
-{
-
-std::cout <<"base constructor cagrildir \n";
-
-}
-
+	Base()
+	{
+		std::cout <<"base constructor cagrildir \n";
+	}
 };
 
 class Der : public Base{
-
 public:
-
-Der()
-
-{
-
-std::cout << "der ctor cagrildi \n";
-
-}
-
+	Der()
+	{
+		std::cout << "der ctor cagrildi \n";
+	}
 };
 
 int main()
-
 {
-
-Base mybase; //sadece base ctor
-
-der myder; //base ctor + der ctor
-
+	Base mybase; //sadece base ctor
+	der myder; //base ctor + der ctor
 }
+```
 
 **Örnek:** Default constructor yerine parametreli olani çağırmak için özel bir çağırma yöntemi yapılmalı
-
+```cpp
 class Base{
-
-int x, y;
-
+	int x, y;
 public:
-
-Base()
-
-{
-
-std::cout <<"base constructor(def) cagrildir \n";
-
-}
-
-Base(int x)
-
-{
-
-std::cout <<"base constructor(int) cagrildir \n";
-
-}
-
+	Base()
+	{
+		std::cout <<"base constructor(def) cagrildir \n";
+	}
+	Base(int x)
+	{
+		std::cout <<"base constructor(int) cagrildir \n";
+	}
 };
 
 class Der : public Base{
-
 public:
-
-Der() :Base(5)
-
-{
-
-std::cout << "der ctor cagrildi \n";
-
-}
-
+	Der() :Base(5)
+	{
+		std::cout << "der ctor cagrildi \n";
+	}
 };
 
 int main()
-
 {
-
-der myder; //base ctor(parametreli) + der ctor
-
+	der myder; //base ctor(parametreli) + der ctor
 }
+```
 
 - Destructorlarına bakalım;
-
+```cpp
 class Base{
-
-int x, y;
-
+	int x, y;
 public:
+	Base()
+	{
+		std::cout <<"base constructor(def) cagrildir \n";
+	}
+	Base(int x)
+	{
+		std::cout <<"base constructor(int) cagrildir \n";
+	}
 
-Base()
-
-{
-
-std::cout <<"base constructor(def) cagrildir \n";
-
-}
-
-Base(int x)
-
-{
-
-std::cout <<"base constructor(int) cagrildir \n";
-
-}
-
-~Base()
-
-{
-
-std::cout << "Base desttor cagrildi \n";
-
-}
-
+	~Base()
+	{
+		std::cout << "Base desttor cagrildi \n";
+	}
 };
 
 class Der : public Base{
-
 public:
-
-Der() :Base(5)
-
-{
-
-std::cout << "der ctor cagrildi \n";
-
-}
-
-~Der()
-
-{
-
-std::cout << "der desttor cagrildi \n";
-
-}
-
+	Der() :Base(5)
+	{
+		std::cout << "der ctor cagrildi \n";
+	}
+	~Der()
+	{
+		std::cout << "der desttor cagrildi \n";
+	}
 };
 
 int main()
-
 {
-
-der myder; //base ctor(parametreli) + der ctor + Der destructor + Base destructor
-
+	der myder; //base ctor(parametreli) + der ctor + Der destructor + Base destructor
 }
+```
 
 - Daha sonra hayata gelen nesne ilk ölür. Bunu destructor konusunda da demiştik.. ☹
 
@@ -5144,84 +4808,50 @@ der myder; //base ctor(parametreli) + der ctor + Der destructor + Base destructo
 - Copy constructor ve copy assignment durumlarına bakalım;
 
 **Örnek:**
-
+```cpp
 class Base{
-
-int mx, my;
-
+	int mx, my;
 public:
-
-Base() = default;
-
-Base(const Base &r)
-
-{
-
-std::cout << "Base copy ctor cagrildi \n";
-
-}
-
-Base& operator=(const Base& r)
-
-{
-
-std::cout << "base copy assignment \n";
-
-mx = r.mx;
-
-my = r.my;
-
-return *this;
-
-![](images/img_015.png)
-
-}
-
+	Base() = default;
+	Base(const Base &r)
+	{
+		std::cout << "Base copy ctor cagrildi \n";
+	}
+	Base& operator=(const Base& r)
+	{
+		std::cout << "base copy assignment \n";
+		mx = r.mx;
+		my = r.my;
+		return *this;
+	}
 };
 
 class Der :public Base{
-
-int da;
-
+	int da;
 public:
+	Der() = default;
+	Der(const Der &r):Base(r), da(r.da)
+	{
+		std::cout << "Der copy ctor cagrildi \n";
+	}
 
-Der() = default;
-
-Der(const Der &r):Base(r), da(r.da)
-
-{
-
-std::cout << "Der copy ctor cagrildi \n";
-
-}
-
-Der& operator=(const Der& r)
-
-{
-
-std::cout << "der copy assignment \n";
-
-Base::operator=(r); //call base class assignment operator
-
-da = r.da;
-
-return *this;
-
-}
-
+	Der& operator=(const Der& r)
+	{
+		std::cout << "der copy assignment \n";
+		Base::operator=(r); //call base class assignment operator
+		da = r.da;
+		return *this;
+	}
 };
 
 int main()
-
 {
-
-Der der1;
-
-Der der2(der1); //copy constructor, once base, sonra der
-
-der2 = der1; //copy asignment, önce der sonra base
-
+	Der der1;
+	Der der2(der1); //copy constructor, once base, sonra der
+	der2 = der1; //copy asignment, önce der sonra base
 }
+```
+![](images/img_015.png)
 
 <a id="d18-s2"></a>
 ## Runtime Polymorphism
@@ -5243,545 +4873,333 @@ der2 = der1; //copy asignment, önce der sonra base
 - **Base Class Pointer veya Reference**
 
 \- Runtime polymorphism, taban sınıfın bir pointer veya referansı üzerinden türetilmiş sınıfın davranışlarına erişim sağlar.
-
+```cpp
 class Airplane{
-
 public:
-
-void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
-
-virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
-
-virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
-
+	void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
+	virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
+	virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
 };
-
+```
 - En az 1 tane virtual fonksiyonu olan sınıflara **polimorfik sınıf** denir.
 - Eğer bir sınıfın en az 1 tane pure virtual fonksiyonu varsa (0 a eşitlenen) buna **abstract class** denir.
 - Abstract class için, bu sınıftan bir nesne oluşturamayız!
 
 **Örnek:**
-
+```cpp
 class Airplane{ //polymorfik sinif, ayni zamanda abstract sinif
-
 public:
-
-void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
-
-virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
-
-virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
-
+	void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
+	virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
+	virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
 };
 
 int main()
-
 {
-
-//Airplane boeing230; **//SYNTAX HATASI. cannot instantiate abstract class.**
-
+	//Airplane boeing230; **//SYNTAX HATASI. cannot instantiate abstract class.**
 }
+```
 
 **Örnek:**
-
+```cpp
 class Airplane{ //polymorfik sinif
-
 public:
-
-void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
-
-virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
-
+	void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
+	virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
 };
 
 int main()
-
 {
-
-Airplane boeing230; //SYNTAX HATASI YOK.
-
+	Airplane boeing230; //SYNTAX HATASI YOK.
 }
+```
 
 **Örnek:**
-
+```cpp
 class Airplane{ //polymorfik sinif, ayni zamanda abstract sinif
-
 public:
-
-void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
-
-virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
-
-virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
-
+	void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
+	virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
+	virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
 };
 
 class Boeing :public Airplane{
-
 public:
-
 };
 
 int main()
-
 {
-
-//Airplane a1; // **SYNTAX HATASI!** abstract class oldugu icin nesne olusturulamaz.
-
-//Boeing b250; // **SYNTAX HATASI!** Taban sinifi abstract class oldugu icin, kalitim yoluyla elde edilen yeni tur 3.kategoriyi override etmezse o da abstract class olur!!!! Yani flyini kendin tanimlaman lazim.
-
+	//Airplane a1; // **SYNTAX HATASI!** abstract class oldugu icin nesne olusturulamaz.
+	//Boeing b250; // **SYNTAX HATASI!** Taban sinifi abstract class oldugu icin, kalitim yoluyla elde edilen yeni tur 3.kategoriyi override etmezse o da abstract class olur!!!! Yani flyini kendin tanimlaman lazim.
 }
+```
 
 **Örnek:**
-
+```cpp
 class Airplane{ //polymorfik sinif, ayni zamanda abstract sinif
-
 public:
-
-void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
-
-virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
-
-virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
-
+	void takeoff(); //1.kategori. turemis sinirlara hem interface hemde implementasyon veriyor.
+	virtual void land(); //2.kategori. interface veriyor, def implementasyon veriyor.
+	virtual void fly() = 0; //3.karegori. yalnizca interface veriyor.
 };
 
 class Boeing :public Airplane{
-
 public:
-
-void fly()override //override yazmasan da olur ama, yazmak daha iyi.
-
-{
-
-std::cout <<"fly \n";
-
-}
-
-void land()override  //bunu da biz yazalim. Yazmasaydik base siniftan gelecekti.
-
-{
-
-std::cout <<"land \n";
-
-}
-
+	void fly()override //override yazmasan da olur ama, yazmak daha iyi.
+	{
+		std::cout <<"fly \n";
+	}
+	void land()override  //bunu da biz yazalim. Yazmasaydik base siniftan gelecekti.
+	{
+		std::cout <<"land \n";
+	}
 };
 
 int main()
-
 {
-
-Boeing b250; // Hata yok.
-
-b250.takeoff(); //airplane takeoff
-
-b250.fly(); //boeing fly
-
-b250.land(); //boeing land
-
+	Boeing b250; // Hata yok.
+	b250.takeoff(); //airplane takeoff
+	b250.fly(); //boeing fly
+	b250.land(); //boeing land
 }
+```
 
 **Örnek: Rastgele arabalar geldikçe start fonksiyonu çağrılıyor ama tofaş için basedeki çalışıyor. Diğer arabalar kendi startlarını çağırıyor. Hangi fonksiyonun çağrıldığı runtime da belli oluyor.**
 
+```cpp
 class Car{
-
 public:
-
-virtual void start()
-
-{
-
-std::cout <<"car engine has started \n";
-
-}
-
+	virtual void start()
+	{
+		std::cout <<"car engine has started \n";
+	}
 };
 
 class Mercedes:public Car{
-
 public:
-
-void start()override
-
-{
-
-std::cout <<"Mercedes engine has started \n";
-
-}
-
+	void start()override
+	{
+		std::cout <<"Mercedes engine has started \n";
+	}
 };
 
 class Audi:public Car{
-
 public:
-
-virtual void start()override
-
-{
-
-std::cout <<"Audi engine has started \n";
-
-}
-
+	virtual void start()override
+	{
+		std::cout <<"Audi engine has started \n";
+	}
 };
 
 class A3:public Audi{
-
 public:
-
 };
 
 class Bmw:public Car{
-
 public:
-
-void start()override
-
-{
-
-std::cout <<"Bmw engine has started \n";
-
-}
-
+	void start()override
+	{
+		std::cout <<"Bmw engine has started \n";
+	}
 };
 
 class Togg:public Car{
-
 public:
-
-void start()override
-
-{
-
-std::cout <<"Togg engine has started \n";
-
-}
-
+	void start()override
+	{
+		std::cout <<"Togg engine has started \n";
+	}
 };
 
 class TofASK:public Car{
-
 public:
-
 };
 
 **void carGame(Car* p) //pointer ile yapabiliriz.**
-
 **{**
-
-**p->start();**
-
+	**p->start();**
 **}**
 
 **void carGame2(Car& p) //reference ile yapabiliriz.**
-
 **{**
-
-**p.start();**
-
+	**p.start();**
 **}**
 
-//Yukaridakik iki fonksiyonu duz yapcaydık hep "car engine has started" yazardi. Object slizing..
-
+//Yukaridaki iki fonksiyonu duz yapsaydık hep "car engine has started" yazardi. Object slizing..
 // void carGame3(Car p) olsaydı sanallik devreye girmez! OBJECT SLICING!
-
 int main()
-
 {
+	srand(static_cast<unsigned int>(time(nullptr)));
+	for(;;)
+	{
+		switch ( rand() % 6 )
+		{
+			case 0:
+				std::cout <<"mercedes.... \n";
+				carGame(new Mercedes);
+				//carGame2(*new Mercedes);
+				break;
+			case 1:
+				std::cout <<"Bmw.... \n";
+				carGame(new Bmw);
+				//carGame2(*new Bmw);
+				break;
+			case 2:
+				std::cout <<"TofASK.... \n";
+				carGame(new TofASK); --> DIKKAT car sinifindaki cagrilir.
+				//carGame2(*new TofASK);
+				break;
+			case 3:
+				std::cout <<"Audi.... \n";
+				carGame(new Audi);
+				//carGame2(*new Audi);
+				break;
+			case 4:
+				std::cout <<"Togg.... \n";
+				carGame(new Togg);
+				//carGame2(*new Togg);
+				break;
+			case 5:
+				std::cout <<"A3.... \n";
+				carGame(new A3); //--> DIKKAT Audi sinifinindaki cagrilir..
+				//carGame2(*new A3);
+				break;
+			default:
+				break;
+		}
 
-srand(static_cast<unsigned int>(time(nullptr)));
-
-for(;;)
-
-{
-
-switch ( rand() % 6 )
-
-{
-
-case 0:
-
-std::cout <<"mercedes.... \n";
-
-carGame(new Mercedes);
-
-//carGame2(*new Mercedes);
-
-break;
-
-case 1:
-
-std::cout <<"Bmw.... \n";
-
-carGame(new Bmw);
-
-//carGame2(*new Bmw);
-
-break;
-
-case 2:
-
-std::cout <<"TofASK.... \n";
-
-carGame(new TofASK); --> DIKKAT car sinifindaki cagrilir.
-
-//carGame2(*new TofASK);
-
-break;
-
-case 3:
-
-std::cout <<"Audi.... \n";
-
-carGame(new Audi);
-
-//carGame2(*new Audi);
-
-break;
-
-case 4:
-
-std::cout <<"Togg.... \n";
-
-carGame(new Togg);
-
-//carGame2(*new Togg);
-
-break;
-
-case 5:
-
-std::cout <<"A3.... \n";
-
-carGame(new A3); //--> DIKKAT Audi sinifinindaki cagrilir..
-
-//carGame2(*new A3);
-
-break;
-
-default:
-
-break;
-
+	_getch(); //bir tusa bastikca yeni arabalar gelecek.
+	}
 }
-
-_getch(); //bir tusa bastikca yeni arabalar gelecek.
-
-}
-
-}
+```
 - Bazı sınıfların varlık nedeni, o sınıfın kalıtım yoluyla kullanılmasıdır.
 - Kalıtımın amacı %95 runtime polymorphisimden faydalanmak.
 - Nesnelerin türleri farklı olsa da bunlar aynı türdenmiş gibi işleme olanağına sahibiz.
 - Eski kodlar, yeni kodlar tarafından kullanılabiliyor.
 
 **Örnek:**
-
+```cpp
 class Employee { //employee.h
-
-enum TitlePosition{EMPTY, Cleaners, Developers, Managers};
-
+	enum TitlePosition{EMPTY, Cleaners, Developers, Managers};
 public:
-
-virtual int getSalary();
-
+	virtual int getSalary();
 protected:
-
-int m_hour;
-
-int m_experienceYear;
-
+	int m_hour;
+	int m_experienceYear;
 };
 
 int Employee::getSalary() //employee.c	. Buraya virtual yazilmaz. prototipte yazilir.
-
 {
-
-return m_hour * 250;
-
+	return m_hour * 250;
 }
 
 class Developers: public Employee {
-
 public:
-
-virtual int getSalary()override
-
-{
-
-return m_hour * 500 + 20000 + (m_experienceYear * 2000);
-
-}
-
+	virtual int getSalary()override
+	{
+		return m_hour * 500 + 20000 + (m_experienceYear * 2000);
+	}
 };
 
 class Cleaners: public Employee {
-
 public:
-
-//base sınıfın maas hesaplamasi calisacak. Deneyime para vermiyor!
-
+	//base sınıfın maas hesaplamasi calisacak. Deneyime para vermiyor!
 };
 
 class Managers: public Employee {
-
 public:
-
-virtual int getSalary()override
-
-{
-
-return m_hour * 1000 + 50000 + (m_experienceYear * 5000);
-
-}
-
+	virtual int getSalary()override
+	{
+		return m_hour * 1000 + 50000 + (m_experienceYear * 5000);
+	}
 };
 
 void timeToGetSalary(Employee &r)
-
 {
-
-r.getSalary();
-
+	r.getSalary();
 }
 
 int main()
-
 {
-
-Developers dev;
-
-dev.m_hour = 160; // Developer works 160 hours
-
-dev.m_experienceYear = 5;
-
-timeToGetSalary(dev);
-
+	Developers dev;
+	dev.m_hour = 160; // Developer works 160 hours
+	dev.m_experienceYear = 5;
+	timeToGetSalary(dev);
 }
+```
+
 - Sanallık mekanizmasının devreye girmediği durumlar;
-
+```cpp
 void timeToGetSalary(Employee e) //& olmadigindan sanallik devreye girmez. OBJECT SLICING
-
 {
-
-e.getEmployee();
-
+	e.getEmployee();
 }
+```
+
 
 **Örnek:**
-
+```cpp
 class Car{
-
 public:
-
-virtual void start()
-
-{
-
-std::cout << "Car engine has started \n";
-
-}
-
-virtual void run()
-
-{
-
-std::cout << "Car is running \n";
-
-}
-
-void getMaintance()
-
-{
-
-start() ;
-
-}
-
+	virtual void start()
+	{
+		std::cout << "Car engine has started \n";
+	}
+	virtual void run()
+	{
+		std::cout << "Car is running \n";
+	}
+	void getMaintance()
+	{
+		start() ;
+	}
 };
 
 class Audi :public Car {
-
 public:
-
-void start()override
-
-{
-
-std::cout << "Audi engine has started \n";
-
-}
-
+	void start()override
+	{
+		std::cout << "Audi engine has started \n";
+	}
 };
 
 class AudiA3 :public Audi {
-
 public:
-
-void start()override
-
-{
-
-std::cout << "AudiA3 engine has started \n";
-
-}
-
-void run()override
-
-{
-
-std::cout << "AudiA3 is running \n";
-
-}
-
+	void start()override
+	{
+		std::cout << "AudiA3 engine has started \n";
+	}
+	void run()override
+	{
+		std::cout << "AudiA3 is running \n";
+	}
 };
 
 class Bmw :public Car {
-
 public:
-
-void start()override
-
-{
-
-std::cout << "Bmw engine has started \n";
-
-}
-
-void openSunroof()
-
-{
-
-std::cout << "Bmw sunroof opened \n";
-
-}
-
-void g()
-
-{
-
-start(); //sanallik mekanizmasiyla alakasi yok. Kendi startı.
-
-Car::start(); //sanallik mekanizmasiyla alakasi yok.
-
-}
-
+	void start()override
+	{
+		std::cout << "Bmw engine has started \n";
+	}
+	void openSunroof()
+	{
+		std::cout << "Bmw sunroof opened \n";
+	}
+	void g()
+	{
+		start(); //sanallik mekanizmasiyla alakasi yok. Kendi startı.
+		Car::start(); //sanallik mekanizmasiyla alakasi yok.
+	}
 };
 
 int main()
-
 {
-
-Bmw mybmw;
-
-//mybmw.g(); //Bmw engine has started, Car engine has started
-
-mybmw.getMaintance(); //bmw engine has started. NON-VIRTUAL FUNCTION. bmw nesnesiyle cagriyoruz ama o da car icin degil bmw ye gidiyor.
-
-//sanal olmayan fonksiyon, sanal fonksiyonu cagirdi.
-
+	Bmw mybmw;
+	//mybmw.g(); //Bmw engine has started, Car engine has started
+	mybmw.getMaintance(); //bmw engine has started. NON-VIRTUAL FUNCTION. bmw nesnesiyle cagriyoruz ama o da car icin degil bmw ye gidiyor.
+	//sanal olmayan fonksiyon, sanal fonksiyonu cagirdi.
 }
+```
 
 - Sanallık mekanizmasının devreye girmediği durumlar;
   - Object slicing
@@ -5790,62 +5208,38 @@ mybmw.getMaintance(); //bmw engine has started. NON-VIRTUAL FUNCTION. bmw nesnes
   - Taban sınıfın destructoru içinde yapılan çağrılar
 
 **Örnek:**
-
+```cpp
 class Base{
-
 public:
-
-virtual void vfunc()
-
-{
-
-std::cout << "base::vfunc() \n"";
-
-}
-
-Base()
-
-{
-
-std::cout << "Base constructor \n";
-
-vfunc();
-
-}
-
-~Base()
-
-{
-
-std::cout << "Base destructor \n";
-
-vfunc();
-
-}
-
+	virtual void vfunc()
+	{
+		std::cout << "base::vfunc() \n"";
+	}
+	Base()
+	{
+		std::cout << "Base constructor \n";
+		vfunc();
+	}
+	~Base()
+	{
+		std::cout << "Base destructor \n";
+		vfunc();
+	}
 };
 
 class Der:public Base{
-
 public:
-
-virtual void vfunc()override
-
-{
-
-std::cout << "Der::vfunc() \n"";
-
-}
-
+	virtual void vfunc()override
+	{
+		std::cout << "Der::vfunc() \n"";
+	}
 };
 
 int main()
-
 {
-
-Der myder; //Base constructor, base::vfunc(), Base Destructor, base::vfunc() --> YANI SANALLIK DEVREYE GIRMEDI.
-
+	Der myder; //Base constructor, base::vfunc(), Base Destructor, base::vfunc() --> YANI SANALLIK DEVREYE GIRMEDI.
 }
+```
 
 [↑ İçindekiler](#icindekiler)
 
