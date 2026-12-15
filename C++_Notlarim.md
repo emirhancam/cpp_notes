@@ -5015,15 +5015,15 @@ class TofASK:public Car{
 public:
 };
 
-**void carGame(Car* p) //pointer ile yapabiliriz.**
-**{**
-	**p->start();**
-**}**
+void carGame(Car* p) //pointer ile yapabiliriz.
+{
+	p->start();
+}
 
-**void carGame2(Car& p) //reference ile yapabiliriz.**
-**{**
-	**p.start();**
-**}**
+void carGame2(Car& p) //reference ile yapabiliriz.
+{
+	p.start();
+}
 
 //Yukaridaki iki fonksiyonu duz yapsaydık hep "car engine has started" yazardi. Object slizing..
 // void carGame3(Car p) olsaydı sanallik devreye girmez! OBJECT SLICING!
