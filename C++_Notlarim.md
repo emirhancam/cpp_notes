@@ -5255,47 +5255,31 @@ int main()
 - Sanal destructor, türetilmiş sınıfın destructorını çağırır ve ardından taban sınıfın destructorını çağırır. Bu sayede kaynaklar doğru sırada serbest bırakılır.
 
 **Örnek:**
-
+```cpp
 class Base{
-
 public:
-
-**virtual** ~Base()
-
-{
-
-std::cout << "Base Destructor called \n" ;
-
-}
-
+	virtual ~Base()
+	{
+		std::cout << "Base Destructor called \n" ;
+	}
 };
 
 class Der:public Base {
-
 public:
-
-~Der()
-
-{
-
-std::cout << " Der destructor called \n";
-
-}
-
+	~Der()
+	{
+		std::cout << " Der destructor called \n";
+	}
 };
 
 int main()
-
 {
+	Base* p = new Der; //upcasting (Der den Base e yapılan )
+	// some codes
 
-Base* p = new Der; //upcasting (Der den Base e yapılan )
-
-// some codes
-
-delete p; //Der nesnesi için cagriliyor.
-
+	delete p; //Der nesnesi için cagriliyor.
 }
-
+```
 ![](images/img_016.png)
 
 - Sonra oluşan önce ölür. Base oluşuyor der oluşuyor ancak ölürken önce der sonra base ölüyor.
@@ -5305,87 +5289,57 @@ delete p; //Der nesnesi için cagriliyor.
 - Türemiş sınıf nesnelerini çoğu zaman  dinamik oluşturmamızın sebebi runtime polymorphismden fayfalanmak.
 
 **Örnek:**
-
+```cpp
 class Base {
-
 public:
-
-virtual void test1() {
-
-cout << "Base test1 \n";
-
-}
-
-virtual ~Base() { // Destructor sanal yapıldı
-
-cout << "Base Destructor called \n";
-
-}
-
+	virtual void test1() {
+		cout << "Base test1 \n";
+	}
+	
+	virtual ~Base() { // Destructor sanal yapıldı
+		cout << "Base Destructor called \n";
+	}
 };
 
 class Der1 : public Base {
-
 public:
+	virtual void test1() override {
+		cout << "Der1 test1 \n";
+	}
 
-virtual void test1() override {
-
-cout << "Der1 test1 \n";
-
-}
-
-~Der1() {
-
-cout << "Der1 Destructor called \n";
-
-}
-
+	~Der1() {
+		cout << "Der1 Destructor called \n";
+	}
 };
 
 class Der2 : public Base {
-
 public:
+	virtual void test1() override {
+		cout << "Der2 test1 \n";
+	}
 
-virtual void test1() override {
-
-cout << "Der2 test1 \n";
-
-}
-
-~Der2() {
-
-cout << "Der2 Destructor called \n";
-
-}
-
+	~Der2() {
+		cout << "Der2 Destructor called \n";
+	}
 };
 
 // Polimorfik davranışın test edilmesi
-
 void processDer(Base* p) {
-
-p->test1(); // Türetilmiş sınıfın `test1` işlevi çağrılacak (runtime polymorphism)
-
+	p->test1(); // Türetilmiş sınıfın `test1` işlevi çağrılacak (runtime polymorphism)
 }
 
 int main()
-
 {
+	Base* p1 = new Der2; // Der2 nesnesi oluşturuldu
+	Der1* p2 = new Der1; // Der1 nesnesi oluşturuldu
+	
+	p1->test1(); // Der2'nin test1 fonksiyonu çağrılacak
+	p2->test1(); // Der1'in test1 fonksiyonu çağrılacak
 
-Base* p1 = new Der2; // Der2 nesnesi oluşturuldu
-
-Der1* p2 = new Der1; // Der1 nesnesi oluşturuldu
-
-p1->test1(); // Der2'nin test1 fonksiyonu çağrılacak
-
-p2->test1(); // Der1'in test1 fonksiyonu çağrılacak
-
-delete p1; // Der2 ve Base destructor'ları doğru sırada çağrılır
-
-delete p2; // Der1 ve Base destructor'ları doğru sırada çağrılır
-
+	delete p1; // Der2 ve Base destructor'ları doğru sırada çağrılır
+	delete p2; // Der1 ve Base destructor'ları doğru sırada çağrılır
 }
-
+```
 ![](images/img_017.png)
 
 - Aksi bir durum yoksa, default olarak kalıtımda kullanılacak base sınıfın destructorını sanal yaparız.
@@ -5394,58 +5348,42 @@ delete p2; // Der1 ve Base destructor'ları doğru sırada çağrılır
 - Virtual destructor ne zaman kullanılır ?
   - Base sınıfımız polimorfik sınıfsa, destructor da sanal yapılır.
   - Eğer sınıfımız polimorfik değilse ve türetilmiş sınıflardan türeyen nesneler yok edilecekse bu durumda da sanal yapılmalıdır.
-
+```cpp
 Base *p = new myder2;
-
 delete p;
+```
 
 **Örnek:**
-
+```cpp
 class Base{
-
 public:
-
-~Base()
-
-{
-
-std::cout << "Base Destructor called \n"
-
-}
-
+	~Base()
+	{
+		std::cout << "Base Destructor called \n"
+	}
 };
 
 class Der:public Base{
-
-~Der()
-
-{
-
-std::cout << "Der Destructor called \n"
-
-}
-
+	~Der()
+	{
+		std::cout << "Der Destructor called \n"
+	}
 };
 
 int main()
-
 {
-
-Der myder; //der destructor, base destructor. Memory leak yok.
-
-Base *p = new myder2; **//sadece base destructor. Memory leak. Destructor sanal DEGIL!**
-
+	Der myder; //der destructor, base destructor. Memory leak yok.
+	Base *p = new myder2; **//sadece base destructor. Memory leak. Destructor sanal DEGIL!**
 }
+```
 
 - C++ da sanal constructor diye bir kavram yok.
-
+```cpp
 class Base{
-
 public:
-
-virtual Base(); //SYNTAX HATASI Virtual is not allowed.
-
+	virtual Base(); //SYNTAX HATASI Virtual is not allowed.
 };
+```
 
 - Constructorı override edin diye bir kavram da yok.
 - Sanallık mekanizması bize ne katıyor?
@@ -5458,179 +5396,94 @@ virtual Base(); //SYNTAX HATASI Virtual is not allowed.
 - Polimorfizm ve kalıtım ile çalışırken, bir taban sınıfın pointer veya referansını kullanarak türetilmiş bir sınıfın tam anlamıyla kopyasını oluşturmak gerektiğinde bu desen kullanılır.
 
 Örnek:
-
+```cpp
 class Car{
-
-int mcolor;
-
+	int mcolor;
 public:
+	Car(int color) :mcolor{ color } { }
+	virtual void start()
+	{
+		std::cout<<"Car engine has started \n";
+	}
+	virtual void run()
+	{
+		std::cout<<"Car engine has Runned \n";
 
-Car(int color) :mcolor{ color }
-
-{
-
-}
-
-virtual void start()
-
-{
-
-std::cout<<"Car engine has started \n";
-
-}
-
-virtual void run()
-
-{
-
-std::cout<<"Car engine has Runned \n";
-
-}
-
-virtual ~Car() = default;
-
-virtual Car* clone() = 0; //pure virtual!
-
-int getColor()const
-
-{
-
-return mcolor;
-
-}
-
-virtual void getCarInfo()const = 0;
+	}
+	virtual ~Car() = default;
+	virtual Car* clone() = 0; //pure virtual!
+	int getColor()const
+	{
+		return mcolor;
+	}
+	virtual void getCarInfo()const = 0;
 
 protected:
-
-bool Sunroof;
-
+	bool Sunroof;
 };
 
 class Mercedes :public Car{
-
 public:
-
-Mercedes() = default;
-
-Mercedes(int color):Car(color)
-
-{
-
-}
-
-void start()override
-
-{
-
-std::cout <<"Mercedes engine has started \n";
-
-}
-
-void run()override
-
-{
-
-std::cout <<"Mercedes is running. \n";
-
-}
-
-Car* clone()override
-
-{
-
-return new Mercedes(*this); //copy constructor. Gonderilen Mercedes neyse, ayni nesnenin birebir kopyasini oluşturur.
-
-}
-
-void getCarInfo()const
-
-{
-
-std::cout <<"Araba Rengi: " << getColor() << " Araba Mercedes \n " ;
-
-}
-
+	Mercedes() = default;
+	Mercedes(int color):Car(color) { }
+	void start()override
+	{
+		std::cout <<"Mercedes engine has started \n";
+	}
+	void run()override
+	{
+		std::cout <<"Mercedes is running. \n";
+	}
+	Car* clone()override
+	{
+		return new Mercedes(*this); //copy constructor. Gonderilen Mercedes neyse, ayni nesnenin birebir kopyasini oluşturur.
+	}
+	void getCarInfo()const
+	{
+		std::cout <<"Araba Rengi: " << getColor() << " Araba Mercedes \n " ;
+	}
 };
 
 class Bmw :public Car{
-
 public:
-
-Bmw() = default;
-
-Bmw(int color):Car(color)
-
-{
-
-}
-
-void start()override
-
-{
-
-std::cout <<"Bmw engine has started \n";
-
-}
-
-void run()override
-
-{
-
-std::cout <<"BMW is running. \n";
-
-}
-
-Car* clone()override
-
-{
-
-return new Bmw(*this); //copy constructor
-
-}
-
-void getCarInfo()const
-
-{
-
-std::cout <<"Araba Rengi: " << getColor() << " Araba BMW \n " ;
-
-}
-
+	Bmw() = default;
+	Bmw(int color):Car(color) { }
+	void start()override
+	{
+		std::cout <<"Bmw engine has started \n";
+	}
+	void run()override
+	{
+		std::cout <<"BMW is running. \n";
+	}
+	Car* clone()override
+	{
+		return new Bmw(*this); //copy constructor
+	}
+	void getCarInfo()const
+	{
+		std::cout <<"Araba Rengi: " << getColor() << " Araba BMW \n " ;
+	}
 };
 
 void carRace(Car &r)
-
 {
-
-Car *pOther = r.clone(); //kopyasını cikarip car turunden nesneye atiyoruz. Ne gönderirsek onu klonlayacak.
-
-pOther->start(); //klonlanmis nesnenin starti
-
-pOther->run(); //klonlanmis nesnenin starti
-
-r.start(); //orijinal nesnenin starti
-
-r.run(); //orijinal nesnenin starti
-
-delete pOther;
-
+	Car *pOther = r.clone(); //kopyasını cikarip car turunden nesneye atiyoruz. Ne gönderirsek onu klonlayacak.
+	pOther->start(); //klonlanmis nesnenin starti
+	pOther->run(); //klonlanmis nesnenin starti
+	r.start(); //orijinal nesnenin starti
+	r.run(); //orijinal nesnenin starti
+	delete pOther;
 }
 
 int main()
-
 {
-
-Mercedes sametMercedesE250{ 2 };
-
-Bmw aliBmwX5{3};
-
-carRace(sametMercedesE250); // Mercedes nesnesi klonlanır ve işlemler yapılır.
-
-carRace(aliBmwX5);          // BMW nesnesi klonlanır ve işlemler yapılır.
-
+	Mercedes sametMercedesE250{ 2 };
+	Bmw aliBmwX5{3};
+	carRace(sametMercedesE250); // Mercedes nesnesi klonlanır ve işlemler yapılır.
+	carRace(aliBmwX5);          // BMW nesnesi klonlanır ve işlemler yapılır.
 }
-
+```
 ![](images/img_018.png)
 
 [↑ İçindekiler](#icindekiler)
